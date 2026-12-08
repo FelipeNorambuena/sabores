@@ -55,6 +55,12 @@ Se abre solo en el navegador; si no, copia <http://localhost:8501>. La primera i
 
 ## Ejecutarlo en Google Colab (sin instalar nada)
 
+**Cuaderno final de la Evaluación Final Transversal** (caso, prompts, RAG con fuente interna y externa, arquitectura, 
+agente en vivo, observabilidad, seguridad y mejoras, con explicaciones en cada sección):
+<https://colab.research.google.com/github/FelipeNorambuena/sabores/blob/main/notebooks/Sabores_ET.ipynb>
+
+El cuaderno de la EV3 (solo observabilidad) sigue disponible:
+
 Abre el cuaderno [`notebooks/Sabores_EV3.ipynb`](notebooks/Sabores_EV3.ipynb) en Colab:
 <https://colab.research.google.com/github/FelipeNorambuena/sabores/blob/main/notebooks/Sabores_EV3.ipynb>
 
