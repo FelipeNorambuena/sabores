@@ -42,6 +42,11 @@ class Config:
     # Memoria de corto plazo: últimos N turnos literales, lo anterior se resume
     ventana_turnos: int = 5
     k_recuperacion: int = 4
+    # Fuente externa del RAG (normativa sanitaria del Minsal). Apagada por defecto para que el baseline siga siendo
+    # comparable; se enciende con AGENTE_NORMATIVA=1. Se recuperan pocos fragmentos para cuidar la cuota de tokens.
+    normativa: Path = RAIZ / "data" / "normativa.json"
+    usar_normativa: bool = field(default_factory=lambda: _env("AGENTE_NORMATIVA", "0").lower() in ("1", "true", "si", "sí"))
+    k_normativa: int = 2
     # Llamadas por minuto al LLM: la capa gratuita de Gemini limita las solicitudes por minuto (error 429)
     llamadas_por_minuto: float = field(default_factory=lambda: float(_env("LLM_LLAMADAS_POR_MINUTO", "8")))
 

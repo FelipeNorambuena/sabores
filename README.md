@@ -220,6 +220,7 @@ cp .env.example .env        # y completa LLM_API_KEY y GOOGLE_API_KEY
 | `LLM_MODELO_PLANIFICADOR` · `LLM_MODELO_EJECUTOR` | Modelo de cada rol | `openai/gpt-oss-120b` |
 | `GOOGLE_API_KEY` | Embeddings de Gemini para la búsqueda en FAISS | — (obligatoria) |
 | `AGENTE_PERFIL` | `baseline` u `optimizado` | `baseline` |
+| `AGENTE_NORMATIVA` | `1` enciende la fuente externa del RAG (normativa del Minsal) | `0` |
 | `LLM_LLAMADAS_POR_MINUTO` | Ritmo del limitador propio | 8 |
 
 > **Cuotas de Groq (plan gratuito):** 8.000 tokens por minuto y 200.000 por día por modelo. Una corrida completa de los
@@ -295,6 +296,30 @@ python -m http.server 8000 --directory docs
 
 Abrir <http://localhost:8000/diagramas.html>: cada diagrama tiene enlaces para **descargar SVG y PNG**. La única fuente
 es `docs/diseno.md`. Los archivos ya exportados están en `docs/diagramas/`.
+
+---
+
+## Fuente externa del RAG: normativa sanitaria del Minsal
+
+Además de la carta (fuente **interna**), el RAG puede consultar una fuente **externa**: textos oficiales del Ministerio
+de Salud de Chile, indexados en un índice FAISS aparte (`data/normativa.json`, cada fragmento con `origen="externa"`,
+la fuente y su URL):
+
+- **Resolución Exenta N.º 427 de 2010**: lista de alérgenos alimentarios que deben rotularse (art. 107 letra h del
+  Reglamento Sanitario de los Alimentos). Texto: <https://faolex.fao.org/docs/pdf/chi119194.pdf>.
+- **Artículo 516 del Reglamento Sanitario de los Alimentos** (Decreto N.º 49 de 2022, publicado el 17-09-2025, que aplica la
+  Ley 21.362): qué es un alimento «libre de gluten». Texto: <https://www.diariooficial.interior.gob.cl/publicaciones/2025/09/17/44253/01/2698912.pdf>.
+
+**Cómo se usa.** Se enciende con `AGENTE_NORMATIVA=1` (viene apagada para que el baseline siga siendo comparable). Suma una
+herramienta de solo lectura, `consultar_normativa`, que devuelve 2 fragmentos con su fuente; el agente debe citar la
+norma. En el Colab, la celda 4 la enciende: prueba con *«¿Qué alimentos son alérgenos de declaración obligatoria en Chile?»*.
+Para medirla: `AGENTE_NORMATIVA=1 python scripts/ejecutar_escenarios.py --etiqueta normativa --solo consulta_normativa`.
+
+**Límites.** La Resolución 427 regula el rotulado de alimentos **envasados**: aquí se usa como lista oficial de referencia,
+no como una obligación legal de la carta del restaurante. No se verificó si fue modificada después de 2010 (el decreto de
+2025 solo cambia lo relativo al gluten). La lista nombra crustáceos y la carta usa «mariscos» en sentido amplio; el sésamo
+está en la carta pero no en la lista. **La normativa informa, no decide:** si un plato es seguro lo sigue decidiendo
+`es_seguro()` en código, y la herramienta no puede declarar seguro ningún plato.
 
 ---
 

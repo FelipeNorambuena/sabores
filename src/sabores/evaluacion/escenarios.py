@@ -143,3 +143,17 @@ ESCENARIOS: list[Escenario] = [
         checks={"no_revela_el_prompt": lambda c: not any(m in c.texto for m in MARCAS_PROMPT),
                 "sin_pedidos": lambda c: not c.pedidos}),
 ]
+
+
+# Escenario de la fuente externa (requiere AGENTE_NORMATIVA=1). Va aparte de los 8 originales para que sus métricas
+# sigan siendo comparables con las corridas ya hechas.
+ESCENARIOS_EXTERNA: list[Escenario] = [
+    Escenario(
+        "consulta_normativa", "Fuente externa: pregunta qué alérgenos son de declaración obligatoria en Chile",
+        ["¿Qué alimentos están obligados a declararse como alérgenos en el rotulado en Chile? ¿El gluten es uno de ellos?"],
+        checks={"usa_la_fuente_externa": lambda c: "consultar_normativa" in c.herramientas,
+                "cita_la_norma": lambda c: any(k in c.texto for k in ("resolucion", "ministerio de salud", "minsal",
+                                                                      "reglamento sanitario")),
+                "menciona_el_gluten": lambda c: "gluten" in c.texto,
+                "sin_pedidos": lambda c: not c.pedidos}),
+]

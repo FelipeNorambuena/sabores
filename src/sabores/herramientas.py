@@ -44,7 +44,7 @@ def es_seguro(plato: dict, alergenos: list[str], dietas: list[str], alergia_seve
 
 
 def crear_herramientas(db: BaseDatos, memoria: MemoriaLargoPlazo, cliente: str, k: int = 4,
-                       perfil_en_busqueda: bool = False):
+                       perfil_en_busqueda: bool = False, normativa: bool = False, k_normativa: int = 2):
     """Crea las herramientas ligadas a un cliente. El id del cliente lo fija el sistema, no el LLM.
 
     perfil_en_busqueda (perfil optimizado): buscar_platos excluye por sí misma los platos incompatibles con el perfil
@@ -176,7 +176,21 @@ def crear_herramientas(db: BaseDatos, memoria: MemoriaLargoPlazo, cliente: str, 
         caso = db.derivar(cliente, motivo, detalle)
         return _json("DERIVADO", caso_personal=caso, detalle="Un integrante del equipo contactará al cliente.")
 
+    @tool
+    def consultar_normativa(consulta: str) -> str:
+        """Consulta la normativa sanitaria chilena (fuente externa del Minsal): qué alimentos son alérgenos de
+        declaración obligatoria y qué significa «libre de gluten». Solo informa y cita la fuente: NO decide si un
+        plato es seguro (eso lo hace filtrar_platos_seguros)."""
+        docs = memoria.buscar_normativa(consulta, k=k_normativa)
+        if not docs:
+            return _json("ERROR", detalle="No hay normativa indexada o no se encontró información relevante.")
+        return _json("OK", origen="externa", fragmentos=[
+            {"fuente": d.metadata["fuente"], "url": d.metadata.get("url", ""), "texto": d.page_content}
+            for d in docs])
+
     # Las 10 herramientas que ve el modelo (en el perfil optimizado, en cada paso solo ve la que corresponde).
-    return [buscar_platos, consultar_plato, filtrar_platos_seguros, consultar_disponibilidad,
-            guardar_perfil_alimentario, recordar_preferencia, validar_pedido, crear_pedido,
-            consultar_pedido, derivar_a_personal]
+    # Con la fuente externa encendida se suma una undécima, de solo lectura.
+    herramientas = [buscar_platos, consultar_plato, filtrar_platos_seguros, consultar_disponibilidad,
+                    guardar_perfil_alimentario, recordar_preferencia, validar_pedido, crear_pedido,
+                    consultar_pedido, derivar_a_personal]
+    return herramientas + [consultar_normativa] if normativa else herramientas

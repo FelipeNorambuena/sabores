@@ -1,0 +1,30 @@
+[
+  {
+    "id": "res427-lista",
+    "fuente": "Resolución Exenta N.º 427 de 2010, Ministerio de Salud de Chile (Diario Oficial, 03-07-2010)",
+    "url": "https://faolex.fao.org/docs/pdf/chi119194.pdf",
+    "tipo": "norma",
+    "texto": "La Resolución Exenta N.º 427 de 2010 del Ministerio de Salud define los alergenos alimentarios que deben rotularse conforme a la letra h) del artículo 107 del Reglamento Sanitario de los Alimentos (DS 977/1996), que regula el rótulo de los alimentos envasados. Los alergenos alimentarios y sus derivados son: 1) cereales que contienen gluten: trigo, avena, cebada y centeno, espelta o sus cepas híbridas, y productos de éstos; 2) crustáceos y sus productos; 3) huevos y sus productos; 4) pescados y productos pesqueros; 5) maní, soya y sus productos; 6) leche y productos lácteos (incluida lactosa); 7) nueces y productos derivados; 8) sulfito en concentraciones de 10 mg/kg o más."
+  },
+  {
+    "id": "nota-correspondencia",
+    "fuente": "Nota de correspondencia del equipo Sabores (no es texto normativo)",
+    "url": "",
+    "tipo": "nota_equipo",
+    "texto": "Correspondencia entre la lista de la Resolución N.º 427 y las categorías de la carta de Sabores: gluten corresponde a «gluten»; lácteos y lactosa a «lactosa»; huevos a «huevo»; pescados a «pescado»; soya a «soja»; nueces a «frutos_secos» (el maní, que la resolución lista junto con la soya, no tiene categoría propia en la carta); crustáceos a «mariscos», aunque la carta usa «mariscos» en sentido amplio y la resolución nombra solo crustáceos. El sésamo está en la carta pero no figura en la lista de la resolución. Esta correspondencia es una referencia informativa: la decisión de si un plato es seguro la toma la regla de seguridad del sistema, no esta nota."
+  },
+  {
+    "id": "art516-definicion",
+    "fuente": "Artículo 516 del Reglamento Sanitario de los Alimentos, según el Decreto N.º 49 de 2022 del Ministerio de Salud (Diario Oficial, 17-09-2025), que aplica la Ley N.º 21.362",
+    "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2025/09/17/44253/01/2698912.pdf",
+    "tipo": "norma",
+    "texto": "Un alimento libre de gluten es aquel que ha sido procesado de forma especial para eliminar el gluten o mantener su ausencia y que, además, por la aplicación de buenas prácticas de fabricación (BPF) que impidan la contaminación cruzada, no contiene prolaminas procedentes de trigo (todas las especies de triticum, como la escaña común, el kamut y el trigo duro), centeno, cebada ni sus variedades cruzadas, así como tampoco de la avena, en caso de que contenga."
+  },
+  {
+    "id": "art516-bpf-separacion",
+    "fuente": "Artículo 516 del Reglamento Sanitario de los Alimentos, según el Decreto N.º 49 de 2022 del Ministerio de Salud (Diario Oficial, 17-09-2025), que aplica la Ley N.º 21.362",
+    "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2025/09/17/44253/01/2698912.pdf",
+    "tipo": "norma",
+    "texto": "Los elaboradores que declaren en el rótulo la leyenda «Libre de Gluten» deben cumplir el límite de contenido de gluten del reglamento y contar con un programa de buenas prácticas de fabricación que asegure la no contaminación con derivados de trigo, centeno, cebada y avena, desde la recepción de las materias primas hasta la comercialización. En la venta, los productos envasados secos rotulados como libres de gluten deben disponerse en un espacio exclusivo o segmentado, separados por distancia adecuada o barreras físicas de otros productos envasados secos que puedan transferir gluten; se eximen las pequeñas y microempresas de la Ley N.º 20.416."
+  }
+]

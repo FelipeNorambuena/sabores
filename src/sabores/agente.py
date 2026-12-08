@@ -55,7 +55,14 @@ Si algún resultado indica AGOTADO o RECHAZADO, dilo explícitamente (qué plato
 antes de pedir confirmación. Nunca presentes como pedido un plato que el cliente no pidió."""
 
 # Herramientas de solo lectura: repetirlas en el mismo turno, sin cambios de condición, no aporta información
-HERRAMIENTAS_LECTURA = {"buscar_platos", "filtrar_platos_seguros", "consultar_disponibilidad", "consultar_plato"}
+HERRAMIENTAS_LECTURA = {"buscar_platos", "filtrar_platos_seguros", "consultar_disponibilidad", "consultar_plato",
+                        "consultar_normativa"}
+
+# Con la fuente externa encendida: la normativa informa y se cita, pero nunca reemplaza la regla de seguridad en código.
+REGLA_NORMATIVA = """
+- Si el cliente pregunta por la normativa sanitaria chilena (alérgenos de declaración obligatoria, alimentos
+  «libres de gluten»), usa consultar_normativa y menciona el nombre de la norma que cita. La normativa solo informa:
+  nunca la uses para declarar seguro un plato; eso lo decide filtrar_platos_seguros."""
 
 
 class AgenteSabores:
@@ -65,7 +72,8 @@ class AgenteSabores:
         self.cfg, self.cliente, self.db, self.memoria = cfg, cliente, db, memoria
         self.llm = llm_planificador
         self.corto = MemoriaCortoPlazo(db.con, sesion, cfg.ventana_turnos, llm_resumen=llm_planificador)
-        herramientas = crear_herramientas(db, memoria, cliente, k=cfg.k_recuperacion, perfil_en_busqueda=cfg.optimizado)
+        herramientas = crear_herramientas(db, memoria, cliente, k=cfg.k_recuperacion, perfil_en_busqueda=cfg.optimizado,
+                                          normativa=cfg.usar_normativa, k_normativa=cfg.k_normativa)
         self.ejecutor = Ejecutor(llm_ejecutor, herramientas, cfg.max_iteraciones_paso)
         self.planificador = Planificador(llm_planificador, [h.name for h in herramientas], optimizado=cfg.optimizado)
         self.ruta_traza = ruta_traza
@@ -114,7 +122,8 @@ class AgenteSabores:
         contexto = self.contexto(mensaje)
         self._registrar("contexto", contexto=contexto)
         # Prompt de sistema del turno: reglas fijas + contexto. El perfil optimizado agrega la regla de no sustituir pedidos.
-        sistema = PROMPT_SISTEMA.format(contexto=contexto) + (REGLA_SUSTITUCION if self.cfg.optimizado else "")
+        sistema = (PROMPT_SISTEMA.format(contexto=contexto) + (REGLA_SUSTITUCION if self.cfg.optimizado else "")
+                   + (REGLA_NORMATIVA if self.cfg.usar_normativa else ""))
         historial = self.corto.mensajes()
 
         # 1) Router: ¿basta una respuesta directa (0 o 1 herramienta) o hay que armar un plan de varias etapas?
@@ -224,6 +233,8 @@ def construir_agente(cliente: str, sesion: str | None = None, cfg: Config | None
     db = BaseDatos(cfg.data_dir / "sabores.db" if persistir else ":memory:", carta=cfg.carta)
     memoria = MemoriaLargoPlazo(embeddings, cfg.data_dir / "faiss" if persistir else None)
     memoria.indexar_carta(db.platos())
+    if cfg.usar_normativa:   # fuente externa del RAG: textos oficiales del Minsal, indexados aparte de la carta
+        memoria.indexar_normativa(json.loads(cfg.normativa.read_text(encoding="utf-8")))
     sesion = sesion or cliente
     trazador = Trazador(ruta=cfg.logs_dir / "trazas.jsonl" if persistir else None, sesion=sesion, cliente=cliente,
                         limitador=limitador(cfg))
