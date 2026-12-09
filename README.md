@@ -230,7 +230,7 @@ cp .env.example .env        # y completa LLM_API_KEY y GOOGLE_API_KEY
 | `LLM_LLAMADAS_POR_MINUTO` | Ritmo del limitador propio | 8 |
 
 > **Cuotas de Groq (plan gratuito):** 8.000 tokens por minuto y 200.000 por día por modelo. Una corrida completa de los
-> 8 escenarios gasta cerca de 150.000 tokens, así que **conviene una sola corrida por modelo y día**. Si se agota,
+> 9 escenarios gasta cerca de 150.000 tokens, así que **conviene una sola corrida por modelo y día**. Si se agota,
 > las ejecuciones terminan con error 429 y quedan marcadas como *no evaluables*.
 
 ---
@@ -249,7 +249,7 @@ en `evidencia/12_pytest_resultado.txt`.
 ### 2. Escenarios de evaluación (usa las claves y consume cuota)
 
 ```bash
-python scripts/ejecutar_escenarios.py --etiqueta baseline                  # los 8 escenarios
+python scripts/ejecutar_escenarios.py --etiqueta baseline                  # los 9 escenarios
 python scripts/ejecutar_escenarios.py --etiqueta baseline --solo plato_agotado   # uno solo
 ```
 
