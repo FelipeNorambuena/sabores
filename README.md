@@ -7,8 +7,8 @@ cliente (alergias, dietas) y gestiona sus pedidos. La EV1 construyó el RAG, la 
 planificación, memoria y herramientas, y esta **EV3 le agrega observabilidad**: logs estructurados, trazas, métricas,
 un dashboard y un análisis de dónde falla y cómo mejorarlo.
 
-> **Qué se puede verificar en este repositorio:** el código del agente y de su instrumentación, 58 pruebas
-> automáticas, 8 escenarios de evaluación con su resultado esperado, los logs reales de las corridas, el dashboard y
+> **Qué se puede verificar en este repositorio:** el código del agente y de su instrumentación, 71 pruebas
+> automáticas, 9 escenarios de evaluación (8 base y 1 de la fuente externa) con su resultado esperado, los logs reales de las corridas, el dashboard y
 > las capturas de la ejecución (`evidencia/`).
 
 ---
@@ -177,11 +177,11 @@ sabores/
 │   │   ├── trazador.py        session/trace/span, callbacks, hook httpx, limitador medido, enmascarado
 │   │   └── metricas.py        cálculo de métricas (pandas puro)
 │   └── evaluacion/
-│       ├── escenarios.py      8 escenarios con restricciones reales y checks
+│       ├── escenarios.py      9 escenarios (8 base + consulta_normativa) con checks
 │       └── runner.py          ejecuta los escenarios y escribe los logs
 ├── dashboard/app.py           dashboard Streamlit
 ├── scripts/                   ejecutar_escenarios.py · render_diagramas.py
-├── tests/                     58 pruebas (pytest, sin claves ni red)
+├── tests/                     71 pruebas (pytest, sin claves ni red)
 ├── data/carta.json            carta de 30 platos
 ├── docs/                      diseno.md (bocetos) y diagramas/ (PNG y SVG)
 ├── evidencia/                 capturas del dashboard y salida de pytest
@@ -243,7 +243,7 @@ cp .env.example .env        # y completa LLM_API_KEY y GOOGLE_API_KEY
 pytest -q
 ```
 
-Debe terminar con `58 passed`. Usan modelos simulados con guion, así que son deterministas. La salida de referencia está
+Debe terminar con `71 passed`. Usan modelos simulados con guion, así que son deterministas. La salida de referencia está
 en `evidencia/12_pytest_resultado.txt`.
 
 ### 2. Escenarios de evaluación (usa las claves y consume cuota)

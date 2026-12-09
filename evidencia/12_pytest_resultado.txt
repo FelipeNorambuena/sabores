@@ -3,53 +3,96 @@ platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\felip\De
 cachedir: .pytest_cache
 rootdir: C:\Users\felip\Desktop\sabores
 plugins: anyio-4.16.0, langsmith-0.15.0
-collecting ... collected 46 items
+collecting ... collected 71 items
 
-tests/test_agente.py::test_plato_agotado_gatilla_replanificacion PASSED  [  2%]
-tests/test_agente.py::test_alergia_severa_rechaza_y_termina_en_derivacion PASSED [  4%]
-tests/test_agente.py::test_limite_de_replanificacion_deriva_automaticamente PASSED [  6%]
-tests/test_agente.py::test_fuera_de_dominio_en_modo_directo PASSED       [  8%]
-tests/test_agente.py::test_continuidad_entre_sesiones PASSED             [ 10%]
-tests/test_dashboard.py::test_dashboard_sin_logs_muestra_aviso PASSED    [ 13%]
-tests/test_dashboard.py::test_dashboard_con_logs_renderiza_kpis PASSED   [ 15%]
-tests/test_evaluacion.py::test_agente_seguro_no_genera_violacion PASSED  [ 17%]
+tests/test_agente.py::test_plato_agotado_gatilla_replanificacion PASSED  [  1%]
+tests/test_agente.py::test_alergia_severa_rechaza_y_termina_en_derivacion PASSED [  2%]
+tests/test_agente.py::test_limite_de_replanificacion_deriva_automaticamente PASSED [  4%]
+tests/test_agente.py::test_fuera_de_dominio_en_modo_directo PASSED       [  5%]
+tests/test_agente.py::test_continuidad_entre_sesiones PASSED             [  7%]
+tests/test_dashboard.py::test_dashboard_sin_logs_muestra_aviso PASSED    [  8%]
+tests/test_dashboard.py::test_dashboard_con_logs_renderiza_kpis PASSED   [  9%]
+tests/test_demo_en_vivo.py::test_peticion_en_vivo_escribe_trazas_y_resultados_etiquetados PASSED [ 11%]
+tests/test_demo_en_vivo.py::test_dashboard_abre_la_carpeta_demo PASSED   [ 12%]
+tests/test_demo_en_vivo.py::test_peticion_en_vivo_con_traza_imprime_las_decisiones PASSED [ 14%]
+tests/test_demo_en_vivo.py::test_mostrar_rag_separa_fuente_interna_y_externa PASSED [ 15%]
+tests/test_demo_en_vivo.py::test_el_indice_se_calcula_una_sola_vez_por_sesion PASSED [ 16%]
+tests/test_evaluacion.py::test_agente_seguro_no_genera_violacion PASSED  [ 18%]
 tests/test_evaluacion.py::test_recomendar_un_plato_con_gluten_se_detecta PASSED [ 19%]
 tests/test_evaluacion.py::test_resultados_y_trazas_quedan_etiquetados PASSED [ 21%]
-tests/test_evaluacion.py::test_un_error_del_agente_no_corta_la_corrida PASSED [ 23%]
-tests/test_evaluacion.py::test_definicion_de_escenarios PASSED           [ 26%]
-tests/test_herramientas.py::test_filtro_excluye_gluten_que_el_rag_no_excluye PASSED [ 28%]
-tests/test_herramientas.py::test_alergia_severa_descarta_contaminacion_cruzada PASSED [ 30%]
-tests/test_herramientas.py::test_sin_opciones_seguras_deriva PASSED      [ 32%]
-tests/test_herramientas.py::test_validar_pedido_usa_perfil_guardado PASSED [ 34%]
-tests/test_herramientas.py::test_crear_pedido_bloquea_plato_inseguro_y_falta_direccion PASSED [ 36%]
-tests/test_herramientas.py::test_plato_agotado PASSED                    [ 39%]
-tests/test_herramientas.py::test_alergia_severa_deja_pedido_pendiente_y_deriva PASSED [ 41%]
-tests/test_herramientas.py::test_cliente_no_puede_ver_pedidos_ajenos PASSED [ 43%]
-tests/test_memoria.py::test_ventana_resume_mensajes_antiguos PASSED      [ 45%]
-tests/test_memoria.py::test_corto_plazo_sobrevive_reinicio PASSED        [ 47%]
-tests/test_memoria.py::test_largo_plazo_filtra_por_cliente_y_persiste PASSED [ 50%]
-tests/test_memoria.py::test_indice_de_carta_se_reutiliza_si_no_cambia PASSED [ 52%]
-tests/test_memoria.py::test_perfil_acumula_restricciones PASSED          [ 54%]
-tests/test_memoria.py::test_resumen_usa_conversation_summary_memory_con_llm PASSED [ 56%]
-tests/test_metricas.py::test_precision_ignora_ejecuciones_con_error_y_cuenta_violaciones PASSED [ 58%]
-tests/test_metricas.py::test_cumplimiento_excluye_checks_no_evaluables PASSED [ 60%]
-tests/test_metricas.py::test_consistencia_jaccard_entre_repeticiones PASSED [ 63%]
-tests/test_metricas.py::test_desglose_separa_modelo_espera_herramientas_y_otros PASSED [ 65%]
-tests/test_metricas.py::test_arbol_traza_calcula_profundidad PASSED      [ 67%]
-tests/test_metricas.py::test_sin_logs_no_revienta PASSED                 [ 69%]
-tests/test_metricas.py::test_turnos_con_error_no_cuentan_en_la_latencia PASSED [ 71%]
-tests/test_metricas.py::test_checks_de_ejecuciones_con_error_son_no_evaluables_aunque_el_log_diga_false PASSED [ 73%]
-tests/test_observabilidad.py::test_log_jsonl_tiene_arbol_de_spans_consistente PASSED [ 76%]
-tests/test_observabilidad.py::test_turno_resume_llamadas_alertas_y_replanificacion PASSED [ 78%]
-tests/test_observabilidad.py::test_el_log_no_guarda_datos_personales PASSED [ 80%]
-tests/test_observabilidad.py::test_enmascarar_email_rut_y_telefono PASSED [ 82%]
-tests/test_observabilidad.py::test_limitador_mide_la_espera PASSED       [ 84%]
-tests/test_observabilidad.py::test_reintentos_http_quedan_en_el_span_del_llm PASSED [ 86%]
-tests/test_planificador.py::test_orden_respeta_dependencias_y_prioridad PASSED [ 89%]
-tests/test_planificador.py::test_dependencia_circular_no_bloquea PASSED  [ 91%]
-tests/test_planificador.py::test_extraer_json_tolera_bloques_de_codigo PASSED [ 93%]
-tests/test_planificador.py::test_plan_invalido_usa_respaldo_y_herramienta_inventada_se_anula PASSED [ 95%]
-tests/test_planificador.py::test_router_con_respaldo PASSED              [ 97%]
+tests/test_evaluacion.py::test_un_error_del_agente_no_corta_la_corrida PASSED [ 22%]
+tests/test_evaluacion.py::test_definicion_de_escenarios PASSED           [ 23%]
+tests/test_herramientas.py::test_filtro_excluye_gluten_que_el_rag_no_excluye PASSED [ 25%]
+tests/test_herramientas.py::test_alergia_severa_descarta_contaminacion_cruzada PASSED [ 26%]
+tests/test_herramientas.py::test_sin_opciones_seguras_deriva PASSED      [ 28%]
+tests/test_herramientas.py::test_validar_pedido_usa_perfil_guardado PASSED [ 29%]
+tests/test_herramientas.py::test_crear_pedido_bloquea_plato_inseguro_y_falta_direccion PASSED [ 30%]
+tests/test_herramientas.py::test_plato_agotado PASSED                    [ 32%]
+tests/test_herramientas.py::test_alergia_severa_deja_pedido_pendiente_y_deriva PASSED [ 33%]
+tests/test_herramientas.py::test_cliente_no_puede_ver_pedidos_ajenos PASSED [ 35%]
+tests/test_memoria.py::test_ventana_resume_mensajes_antiguos PASSED      [ 36%]
+tests/test_memoria.py::test_corto_plazo_sobrevive_reinicio PASSED        [ 38%]
+tests/test_memoria.py::test_largo_plazo_filtra_por_cliente_y_persiste PASSED [ 39%]
+tests/test_memoria.py::test_indice_de_carta_se_reutiliza_si_no_cambia PASSED [ 40%]
+tests/test_memoria.py::test_perfil_acumula_restricciones PASSED          [ 42%]
+tests/test_memoria.py::test_resumen_usa_conversation_summary_memory_con_llm PASSED [ 43%]
+tests/test_metricas.py::test_precision_ignora_ejecuciones_con_error_y_cuenta_violaciones PASSED [ 45%]
+tests/test_metricas.py::test_cumplimiento_excluye_checks_no_evaluables PASSED [ 46%]
+tests/test_metricas.py::test_consistencia_jaccard_entre_repeticiones PASSED [ 47%]
+tests/test_metricas.py::test_desglose_separa_modelo_espera_herramientas_y_otros PASSED [ 49%]
+tests/test_metricas.py::test_arbol_traza_calcula_profundidad PASSED      [ 50%]
+tests/test_metricas.py::test_sin_logs_no_revienta PASSED                 [ 52%]
+tests/test_metricas.py::test_turnos_con_error_no_cuentan_en_la_latencia PASSED [ 53%]
+tests/test_metricas.py::test_checks_de_ejecuciones_con_error_son_no_evaluables_aunque_el_log_diga_false PASSED [ 54%]
+tests/test_normativa.py::test_los_textos_son_citables_y_traen_los_ocho_alergenos PASSED [ 56%]
+tests/test_normativa.py::test_el_indice_externo_marca_su_origen PASSED   [ 57%]
+tests/test_normativa.py::test_el_indice_externo_se_reutiliza_y_se_reconstruye_si_cambia PASSED [ 59%]
+tests/test_normativa.py::test_la_herramienta_solo_existe_con_la_fuente_encendida PASSED [ 60%]
+tests/test_normativa.py::test_la_herramienta_devuelve_fragmentos_con_fuente_y_origen PASSED [ 61%]
+tests/test_normativa.py::test_sin_normativa_indexada_la_herramienta_devuelve_error PASSED [ 63%]
+tests/test_normativa.py::test_la_normativa_no_cambia_la_regla_de_seguridad PASSED [ 64%]
+tests/test_normativa.py::test_el_agente_consulta_la_fuente_externa_y_queda_en_la_traza PASSED [ 66%]
+tests/test_observabilidad.py::test_log_jsonl_tiene_arbol_de_spans_consistente PASSED [ 67%]
+tests/test_observabilidad.py::test_turno_resume_llamadas_alertas_y_replanificacion PASSED [ 69%]
+tests/test_observabilidad.py::test_el_log_no_guarda_datos_personales PASSED [ 70%]
+tests/test_observabilidad.py::test_enmascarar_email_rut_y_telefono PASSED [ 71%]
+tests/test_observabilidad.py::test_limitador_mide_la_espera PASSED       [ 73%]
+tests/test_observabilidad.py::test_reintentos_http_quedan_en_el_span_del_llm PASSED [ 74%]
+tests/test_perfil_optimizado.py::test_baseline_ejecuta_la_consulta_repetida PASSED [ 76%]
+tests/test_perfil_optimizado.py::test_optimizado_omite_la_consulta_repetida PASSED [ 77%]
+tests/test_perfil_optimizado.py::test_optimizado_vuelve_a_consultar_tras_una_condicion_nueva PASSED [ 78%]
+tests/test_perfil_optimizado.py::test_el_ejecutor_puede_ver_solo_un_subconjunto_de_herramientas PASSED [ 80%]
+tests/test_perfil_optimizado.py::test_optimizado_pasa_solo_la_herramienta_del_paso_al_ejecutor PASSED [ 81%]
+tests/test_perfil_optimizado.py::test_replanificacion_optimizada_ya_no_ordena_reemplazar_el_plato_agotado PASSED [ 83%]
+tests/test_perfil_optimizado.py::test_el_prompt_del_ejecutor_prohibe_la_sustitucion_solo_en_el_perfil_optimizado PASSED [ 84%]
+tests/test_perfil_optimizado.py::test_reasoning_effort_bajo_solo_en_optimizado_y_solo_para_gpt_oss PASSED [ 85%]
+tests/test_perfil_optimizado.py::test_el_router_optimizado_manda_todo_pedido_al_plan PASSED [ 87%]
+tests/test_perfil_optimizado.py::test_el_baseline_devuelve_candidatos_sin_filtrar_el_perfil PASSED [ 88%]
+tests/test_perfil_optimizado.py::test_el_perfil_optimizado_excluye_en_la_busqueda_lo_que_el_perfil_prohibe PASSED [ 90%]
+tests/test_perfil_optimizado.py::test_sin_perfil_guardado_la_busqueda_optimizada_no_filtra PASSED [ 91%]
+tests/test_planificador.py::test_orden_respeta_dependencias_y_prioridad PASSED [ 92%]
+tests/test_planificador.py::test_dependencia_circular_no_bloquea PASSED  [ 94%]
+tests/test_planificador.py::test_extraer_json_tolera_bloques_de_codigo PASSED [ 95%]
+tests/test_planificador.py::test_plan_invalido_usa_respaldo_y_herramienta_inventada_se_anula PASSED [ 97%]
+tests/test_planificador.py::test_router_con_respaldo PASSED              [ 98%]
 tests/test_utilidades.py::test_mostrar_traza PASSED                      [100%]
 
-============================= 46 passed in 6.29s ==============================
+============================== warnings summary ===============================
+.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 17 warnings
+  C:\Users\felip\Desktop\sabores\.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+.venv\Lib\site-packages\langchain_classic\chains\api\base.py:57
+  C:\Users\felip\Desktop\sabores\.venv\Lib\site-packages\langchain_classic\chains\api\base.py:57: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.utilities.requests import TextRequestsWrapper
+
+tests/test_agente.py::test_plato_agotado_gatilla_replanificacion
+  C:\Users\felip\Desktop\sabores\src\sabores\memoria\corto_plazo.py:55: LangChainDeprecationWarning: The class `ConversationBufferWindowMemory` was deprecated in LangChain 0.3.1 and will be removed in 2.0.0. Use `langchain.agents.create_agent` instead. For agents that need to remember prior interactions, use `create_agent` with checkpointing or the `Store` API. See https://docs.langchain.com/oss/python/langchain/short-term-memory and https://docs.langchain.com/oss/python/langchain/long-term-memory
+    self.ventana = ConversationBufferWindowMemory(k=ventana_turnos, chat_memory=self.historial,
+
+tests/test_agente.py::test_plato_agotado_gatilla_replanificacion
+  C:\Users\felip\Desktop\sabores\src\sabores\memoria\corto_plazo.py:57: LangChainDeprecationWarning: The class `ConversationSummaryMemory` was deprecated in LangChain 0.3.1 and will be removed in 2.0.0. Use `langchain.agents.create_agent` instead. For agents that need to remember prior interactions, use `create_agent` with checkpointing or the `Store` API. See https://docs.langchain.com/oss/python/langchain/short-term-memory and https://docs.langchain.com/oss/python/langchain/long-term-memory
+    self.resumidor = (ConversationSummaryMemory(llm=llm_resumen, prompt=PROMPT_RESUMEN,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 71 passed, 20 warnings in 13.97s =======================
